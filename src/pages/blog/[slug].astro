@@ -810,6 +810,11 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
       min-width: 0;
     }
 
+    /* 侧栏必须撑满整行高度，内部的 position: sticky 才有活动范围 */
+    .article-toc-desktop {
+      align-self: stretch;
+    }
+
     .article-toc-mobile {
       display: none;
     }
