@@ -1,0 +1,305 @@
+---
+title: "GIS 开发笔记（二）：瓦片、渲染与空间数据库"
+description: "一张全国地图为什么不能是一张图片？从瓦片金字塔讲到 z/x/y 编号、矢量瓦片、渲染量级和 PostGIS 的索引写法。"
+pubDate: 2026-12-04T08:00:00
+category: "学习笔记"
+draft: false
+priority: 2
+---
+
+import FigTileGrid from "../../components/blog/FigTileGrid.astro";
+import FigTransform from "../../components/blog/FigTransform.astro";
+
+上一篇把地基铺完了：坐标系统一、索引建好、取数按 bbox 分级。这一篇处理“怎么画出来”，以及画之前数据放在哪。
+
+## 瓦片：地图的分页机制
+
+你没做过瓦片，但一定用过。瓦片就是地图的分页加分级机制，理解 z/x/y 之后，样式、缓存、离线包都能自己想明白。
+
+先算一笔账。中国东西宽约 5200 公里，南北约 5500 公里。如果要一张 1 米分辨率的全国图：
+
+```text
+5200 km ÷ 1 m = 5,200,000 像素宽
+5500 km ÷ 1 m = 5,500,000 像素高
+像素总数 ≈ 2.86 × 10¹³
+RGBA 每像素 4 字节 → 约 114 TB
+```
+
+一张图存不下、传不动、也画不出来。所以只能按空间切成小块，按精度分成层级，只加载用户看得到的那几块。
+
+第 0 层一张图覆盖全球。每升一层，切成 4 块，分辨率翻倍。
+
+| 层级 z | 瓦片数 | 赤道分辨率 | 相当于 |
+| --- | --- | --- | --- |
+| 0 | 1 | 156.5 km/px | 全球一张 |
+| 4 | 256 | 9.8 km/px | 大洲 |
+| 8 | 65,536 | 611 m/px | 省 |
+| 12 | 16,777,216 | 38.2 m/px | 城市 |
+| 16 | 4.29 × 10⁹ | 2.39 m/px | 街区 |
+| 18 | 6.87 × 10¹⁰ | 0.6 m/px | 建筑 |
+
+整棵金字塔的总瓦片数是 `(4¹⁹ − 1) / 3 ≈ 917 亿`。但没人会预生成全部：服务端按需切，或者只预生成到某一层。中国范围在 z12 大约 37 万张瓦片，每张 15 KB 左右，全下载约 5.5 GB。所以“离线一个省”可行，“离线全国”要权衡。
+
+### 经纬度怎么变成瓦片编号
+
+核心是把 3857 的方形世界切成 `2^z × 2^z` 的网格。
+
+```text
+n = 2^z
+x = floor( (lng + 180) / 360 × n )
+y = floor( (1 − ln(tan(lat) + 1/cos(lat)) / π) / 2 × n )
+```
+
+反算（瓦片 → 左上角经纬度）：
+
+```text
+lng = x / n × 360 − 180
+lat = atan( sinh( π × (1 − 2y/n) ) ) × 180/π
+```
+
+```js
+function lngLatToTile(lng, lat, z) {
+  const n = 2 ** z;
+  const x = Math.floor(((lng + 180) / 360) * n);
+  const rad = (lat * Math.PI) / 180;
+  const y = Math.floor(
+    ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n
+  );
+  return { x, y, z };
+}
+
+// 天安门
+lngLatToTile(116.397, 39.908, 12); // { x: 3372, y: 1552, z: 12 }
+```
+
+分辨率也有现成公式。3857 的世界宽度是 `2πR = 40075016.7` 米，每层一张瓦片 256 像素：
+
+```text
+米/像素 = 40075016.7 / (256 × 2^z) = 156543.034 / 2^z
+```
+
+| z | 米/像素 | 1 像素对应 |
+| --- | --- | --- |
+| 10 | 152.87 | 一条街 |
+| 12 | 38.22 | 一栋楼 |
+| 14 | 9.55 | 一个房间 |
+| 16 | 2.39 | 一辆车 |
+| 18 | 0.60 | 一个人 |
+
+这是赤道值。高纬地区实际地面分辨率更细，因为 3857 把那里放大了。
+
+### XYZ 与 TMS：只有 y 不一样
+
+两套编号的历史来源不同。XYZ 是 Google 的方案，原点在左上；TMS 是 OSGeo 的方案，原点在左下。它们的 y 互为翻转。
+
+<FigTileGrid />
+
+```text
+y_tms = (2^z − 1) − y_xyz
+```
+
+这个翻转只需要一行代码，但每年都有项目在这里浪费半天。
+
+### 栅格瓦片与矢量瓦片
+
+栅格瓦片（PNG/JPG）里是一张已经画好的图片，你只能选样式，不能改内容。矢量瓦片（MVT）里是几何和属性，由前端按 style.json 现场绘制。
+
+| | 栅格瓦片 | 矢量瓦片 |
+| --- | --- | --- |
+| 内容 | 像素 | 要素 + 属性 |
+| 换主题 | 换一整套图 | 改样式配置 |
+| 交互 | 不能点选要素 | 能高亮、能筛选 |
+| 体积 | 固定，压缩率有限 | 小，且随缩放自动简化 |
+| 客户端成本 | 低 | 需要 GPU 绘制 |
+
+一份最简的样式配置长这样：
+
+```json
+{
+  "version": 8,
+  "sources": {
+    "poi": { "type": "vector", "url": "pmtiles://https://example.com/poi.pmtiles" }
+  },
+  "layers": [{
+    "id": "poi-dot",
+    "type": "circle",
+    "source": "poi",
+    "source-layer": "poi",
+    "paint": {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 2, 16, 6],
+      "circle-color": "#2f6f4f"
+    }
+  }]
+}
+```
+
+### MBTiles 与 PMTiles
+
+- **MBTiles**：一个 SQLite 文件，存瓦片。适合离线包，但服务端要读 SQLite。
+- **PMTiles**：一个二进制文件加 HTTP Range 请求。可以直接放对象存储，不需要后端服务。
+- 两者都能装栅格或矢量瓦片。区别在部署成本：PMTiles 只需要一个静态文件服务器。
+
+常用瓦片源要记住坐标系：高德、腾讯是 GCJ-02；天地图是 CGCS2000，需要 key；OSM 是 WGS84，免费但有限流，生产不要直连；百度是 BD-09，瓦片编号规则也略有不同。
+
+## 渲染与图层
+
+数据准备好之后，怎么画上去。这一层大部分是调 SDK 属性，但要知道什么时候该换方案。
+
+| 方式 | 量级 | 优点 | 缺点 |
+| --- | --- | --- | --- |
+| DOM / SVG | 千级 | 能直接用 CSS、能绑定事件 | 节点多了页面卡 |
+| Canvas 2D | 万级 | 一张画布，绘制快 | 事件要自己算命中 |
+| WebGL | 十万级以上 | GPU 并行，稳定 60fps | 实现复杂，调试难 |
+
+Leaflet 默认是 DOM 加 Canvas 混合，Mapbox GL 和 deck.gl 是 WebGL，Cesium 是 WebGL 加三维。
+
+现代地图库把“数据”和“怎么画”拆成两层：**source** 是一份数据（GeoJSON、瓦片、实时流），**layer** 是一种画法（圆点、线、填充、文字）。同一份 source 可以挂多个 layer，比如同时画圆点、文字标注、热力图，互不影响。图层顺序由数组顺序决定，后面的盖住前面的；改顺序不需要重新加载数据。
+
+点太密时要做聚合，把邻近的点合并成一个带数字的圆：
+
+| 算法 | 做法 | 特点 |
+| --- | --- | --- |
+| 网格聚合 | 按屏幕像素切格，统计每格点数 | 快，格子边界会有跳变 |
+| 距离聚合 | 以某点为圆心，半径内的点合并 | 更自然，计算量大 |
+
+热力图则是核密度估计：每个点扩散一个高斯核，叠加后按密度上色。它不表示“这里有 N 个点”，只表示“这一带很密”，做汇报时容易被误读，要配图例。
+
+60fps 意味着每帧 16.7 毫秒，大致这样分：
+
+```text
+事件处理 + 坐标换算     1~2 ms
+数据筛选（索引）        0.5~2 ms
+几何投影 / 简化         2~4 ms
+绘制（Canvas / GPU）    3~8 ms
+浏览器合成              2~3 ms
+```
+
+优化顺序：先减少数据量，再减少绘制调用，最后才考虑换 WebGL。多数“地图卡”是数据取多了，不是画得慢。
+
+| 症状 | 常见原因 |
+| --- | --- |
+| 拖动时白屏、整块闪 | 每帧重新请求数据，未做防抖 |
+| 点位多了就卡，缩放后恢复 | 没有聚合，DOM 节点太多 |
+| 文字标注重叠成黑块 | 没开碰撞检测（collision detection） |
+| 点位模糊、边缘发虚 | Canvas 未按 devicePixelRatio 缩放 |
+| 热力图颜色和预期不符 | 半径、权重、色带三个参数没对齐 |
+
+## 交互与坐标换算
+
+用户点的是像素，你要的是经纬度。地图库内部维护一个变换：平移加缩放。
+
+```text
+screen = (world − center) × scale + viewport / 2
+world = (screen − viewport / 2) / scale + center
+```
+
+<FigTransform />
+
+滚轮缩放时，用户希望“鼠标指着的地方不动”。做法是：把鼠标屏幕坐标反算成缩放前的地理坐标 P，改变 scale，再重新计算 center，使 P 在新的 scale 下仍落在原来的屏幕位置。不做这一步，地图会以视口中心缩放，体感很别扭。这是很多自研地图“手感不对”的原因。
+
+点击拾取要素分三步：把点击坐标转成一个小 bbox（比如 ±5 像素），用索引取出候选要素，再做精确判断，取最上层或最近的一个。5 像素的容差是必要的：手指点击有误差，严格按点判断会点不中。
+
+拖动时用 `pointermove` 而不是 `mousemove`（触屏兼容）；每帧最多处理一次，用 `requestAnimationFrame` 合并事件；拖动中只做本地渲染，`moveend` 再请求数据；新请求发出时用 `AbortController` 取消上一个。这四条做完，体感就从“网页”变成“应用”。
+
+## PostGIS：三件事决定一切
+
+你已经会写 SQL，也懂空间操作。PostGIS 只是把两者接起来，关键只有三件事：
+
+1. **类型**：`geometry` 还是 `geography`。
+2. **SRID**：每个几何都带坐标系编号，混用会出错或悄悄变慢。
+3. **索引**：GiST 建在几何列上，查询写法必须能触发它。
+
+| | geometry | geography |
+| --- | --- | --- |
+| 计算模型 | 平面（按 SRID 的投影） | 椭球面 |
+| 单位 | 投影单位（通常米） | 米 |
+| 速度 | 快 | 慢（每次算球面） |
+| 适合 | 已投影数据、渲染、索引 | 跨大范围的距离、面积 |
+
+实用组合：存储用 `geometry(4326)`，距离查询时临时转 `::geography`，或额外建一个 3857 的列专门给渲染和索引用。
+
+ArcGIS 的操作在 PostGIS 里都是一行函数：
+
+| ArcGIS / QGIS | PostGIS |
+| --- | --- |
+| 投影 | `ST_Transform(geom, 3857)` |
+| 缓冲区 | `ST_Buffer(geom, 500)` |
+| 相交 | `ST_Intersection(a, b)` |
+| 按位置选择 | `WHERE ST_Intersects(a.geom, b.geom)` |
+| 空间连接 | `JOIN b ON ST_Intersects(a.geom, b.geom)` |
+| 融合 / 合并 | `ST_Union(geom)` |
+| 面积 | `ST_Area(geom)` |
+| 质心 | `ST_Centroid(geom)` |
+| 简化 | `ST_Simplify(geom, tolerance)` |
+| 有效性检查 | `ST_IsValid(geom)` / `ST_MakeValid` |
+| 导出 GeoJSON | `ST_AsGeoJSON(geom)` |
+
+四个每天都会写的查询：
+
+```sql
+-- 1. 视口查询（地图拖动）
+SELECT id, name, ST_AsGeoJSON(geom) AS geojson
+FROM poi
+WHERE geom && ST_MakeEnvelope(116.20, 39.80, 116.60, 40.00, 4326)
+LIMIT 2000;
+
+-- 2. 附近 500 米，按距离排序
+SELECT id, name,
+       ST_Distance(geom::geography, :pt::geography) AS meters
+FROM poi
+WHERE ST_DWithin(geom::geography, :pt::geography, 500)
+ORDER BY meters
+LIMIT 50;
+
+-- 3. 门店落在哪个区（空间连接）
+SELECT s.id, d.name AS district
+FROM store s
+JOIN district d ON ST_Contains(d.geom, s.geom);
+
+-- 4. 按行政区统计数量（聚合）
+SELECT d.adcode, d.name, count(*) AS stores
+FROM store s
+JOIN district d ON ST_Contains(d.geom, s.geom)
+GROUP BY d.adcode, d.name
+ORDER BY stores DESC;
+```
+
+建完索引要看执行计划里有没有 `Index Scan using poi_geom_gix`。如果出现 `Seq Scan`，先检查 SRID 和写法。
+
+```sql
+CREATE INDEX poi_geom_gix ON poi USING GIST (geom);
+
+EXPLAIN ANALYZE
+SELECT id FROM poi
+WHERE geom && ST_MakeEnvelope(116.2, 39.8, 116.6, 40.0, 4326);
+```
+
+数据量大时还有三个技巧：`ST_Subdivide` 把大多边形切成小块，索引更精确；预聚合表按 adcode 或网格预先算好计数；物化视图把慢查询结果存成表，定时刷新。
+
+MySQL 8 有两个坑：空间列的 SRID 必须显式声明，查询时 SRID 要一致，否则索引失效；MySQL 的 EPSG:4326 轴顺序是 `(纬度, 经度)`，和 GeoJSON 的 `[经度, 纬度]` 相反，这是最隐蔽的 bug 来源。
+
+## 地理编码与 POI
+
+业务入口。技术上就是调 API，难点全在数据质量。
+
+| 方向 | 输入 → 输出 | 典型用途 |
+| --- | --- | --- |
+| 正向地理编码 | 地址 → 经纬度 + 置信度 | 导入客户地址、门店选址 |
+| 逆向地理编码 | 经纬度 → 地址 + 行政区 | 补全 adcode、生成报表 |
+| POI 检索 | 关键词 + 范围 → POI 列表 | 搜索框、周边推荐 |
+
+四类数据问题：缺层级（“中山路 88 号”）、用 POI 代替地址（“万达广场对面”）、旧名别名、多结果（“人民路”全国几百条）。处理方式分别是：用城市加区县补全后再编码、先检索 POI 再取坐标、维护别名表或按 adcode 匹配、带行政区约束并按置信度取前 N。
+
+批量编码的正确姿势：
+
+1. 先按“省市区 + 地址”拼成规范串，减少歧义。
+2. 结果落库时同时存坐标、匹配等级、原始返回，以后能复查。
+3. 按 adcode 限定范围，避免跨城错配。
+4. 失败项单独一张表，不要静默丢弃。
+5. 缓存已编码结果，同一地址不重复调用，也省配额。
+
+行政区划代码比名称可靠：名称会变、会重、会有“新区”，adcode 是稳定的。所有统计、权限、报表都用 adcode 关联，名称只用于展示。注意区划调整：撤县设区、开发区代管，会让历史数据对不上，需要一张区划变更映射表。
+
+## 下一篇
+
+数据能画出来了，最后一篇处理“怎么走”：Dijkstra、A*、CH 到底是什么，为什么生产环境不自己写，以及路网建模里那些比算法更难的约束。

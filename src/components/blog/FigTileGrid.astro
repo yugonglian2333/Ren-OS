@@ -1,0 +1,73 @@
+---
+import GisFigure from "./GisFigure.astro";
+---
+
+<GisFigure caption="同一张 z=2 的地图，XYZ 的 y=0 在最北，TMS 的 y=0 在最南。接入第三方瓦片对不上时，先检查这个。">
+  <svg viewBox="0 0 660 300" role="img" aria-label="z=2 时 XYZ 与 TMS 的瓦片编号对比，y 轴方向相反">
+    <defs>
+      <marker id="arrTiles" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7" class="f-warn" />
+      </marker>
+    </defs>
+
+    <text x="40" y="34" font-size="13" class="f-text" font-weight="600">XYZ（Google / 高德 / OSM）</text>
+    <text x="360" y="34" font-size="13" class="f-text" font-weight="600">TMS（OSGeo）</text>
+
+    <g font-size="12" text-anchor="middle">
+      <g>
+        <rect x="40" y="52" width="46" height="46" fill="none" class="s-line" /><text x="63" y="80">0/0</text>
+        <rect x="86" y="52" width="46" height="46" fill="none" class="s-line" /><text x="109" y="80">1/0</text>
+        <rect x="132" y="52" width="46" height="46" fill="none" class="s-line" /><text x="155" y="80">2/0</text>
+        <rect x="178" y="52" width="46" height="46" fill="none" class="s-line" /><text x="201" y="80">3/0</text>
+      </g>
+      <g>
+        <rect x="40" y="98" width="46" height="46" fill="none" class="s-line" /><text x="63" y="126">0/1</text>
+        <rect x="86" y="98" width="46" height="46" fill="none" class="s-line" /><text x="109" y="126">1/1</text>
+        <rect x="132" y="98" width="46" height="46" fill="none" class="s-line" /><text x="155" y="126">2/1</text>
+        <rect x="178" y="98" width="46" height="46" fill="none" class="s-line" /><text x="201" y="126">3/1</text>
+      </g>
+      <g>
+        <rect x="40" y="144" width="46" height="46" fill="none" class="s-line" /><text x="63" y="172">0/2</text>
+        <rect x="86" y="144" width="46" height="46" fill="none" class="s-line" /><text x="109" y="172">1/2</text>
+        <rect x="132" y="144" width="46" height="46" fill="none" class="s-line" /><text x="155" y="172">2/2</text>
+        <rect x="178" y="144" width="46" height="46" fill="none" class="s-line" /><text x="201" y="172">3/2</text>
+      </g>
+      <g>
+        <rect x="40" y="190" width="46" height="46" fill="none" class="s-line" /><text x="63" y="218">0/3</text>
+        <rect x="86" y="190" width="46" height="46" fill="none" class="s-line" /><text x="109" y="218">1/3</text>
+        <rect x="132" y="190" width="46" height="46" fill="none" class="s-line" /><text x="155" y="218">2/3</text>
+        <rect x="178" y="190" width="46" height="46" fill="none" class="s-line" /><text x="201" y="218">3/3</text>
+      </g>
+
+      <g>
+        <rect x="360" y="52" width="46" height="46" fill="none" class="s-line" /><text x="383" y="80">0/3</text>
+        <rect x="406" y="52" width="46" height="46" fill="none" class="s-line" /><text x="429" y="80">1/3</text>
+        <rect x="452" y="52" width="46" height="46" fill="none" class="s-line" /><text x="475" y="80">2/3</text>
+        <rect x="498" y="52" width="46" height="46" fill="none" class="s-line" /><text x="521" y="80">3/3</text>
+      </g>
+      <g>
+        <rect x="360" y="98" width="46" height="46" fill="none" class="s-line" /><text x="383" y="126">0/2</text>
+        <rect x="406" y="98" width="46" height="46" fill="none" class="s-line" /><text x="429" y="126">1/2</text>
+        <rect x="452" y="98" width="46" height="46" fill="none" class="s-line" /><text x="475" y="126">2/2</text>
+        <rect x="498" y="98" width="46" height="46" fill="none" class="s-line" /><text x="521" y="126">3/2</text>
+      </g>
+      <g>
+        <rect x="360" y="144" width="46" height="46" fill="none" class="s-line" /><text x="383" y="172">0/1</text>
+        <rect x="406" y="144" width="46" height="46" fill="none" class="s-line" /><text x="429" y="172">1/1</text>
+        <rect x="452" y="144" width="46" height="46" fill="none" class="s-line" /><text x="475" y="172">2/1</text>
+        <rect x="498" y="144" width="46" height="46" fill="none" class="s-line" /><text x="521" y="172">3/1</text>
+      </g>
+      <g>
+        <rect x="360" y="190" width="46" height="46" fill="none" class="s-line" /><text x="383" y="218">0/0</text>
+        <rect x="406" y="190" width="46" height="46" fill="none" class="s-line" /><text x="429" y="218">1/0</text>
+        <rect x="452" y="190" width="46" height="46" fill="none" class="s-line" /><text x="475" y="218">2/0</text>
+        <rect x="498" y="190" width="46" height="46" fill="none" class="s-line" /><text x="521" y="218">3/0</text>
+      </g>
+    </g>
+
+    <line x1="240" y1="52" x2="240" y2="236" class="s-warn" stroke-width="1.4" marker-end="url(#arrTiles)" />
+    <text x="248" y="250" font-size="12" class="f-warn">y 向下增</text>
+    <line x1="556" y1="236" x2="556" y2="52" class="s-warn" stroke-width="1.4" marker-end="url(#arrTiles)" />
+    <text x="564" y="250" font-size="12" class="f-warn">y 向上增</text>
+  </svg>
+</GisFigure>

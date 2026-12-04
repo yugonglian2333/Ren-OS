@@ -1,0 +1,29 @@
+---
+import GisFigure from "./GisFigure.astro";
+---
+
+<GisFigure caption="R-tree 用“矩形的树”组织空间。查询一个范围时，只进入与范围相交的 MBR，其余整枝剪掉。">
+  <svg viewBox="0 0 640 300" role="img" aria-label="R-tree 层级示意：根节点包含两个子矩形，子矩形内再包含更小的矩形与点">
+    <rect x="24" y="24" width="592" height="252" fill="none" class="s-muted" stroke-dasharray="5 4" rx="4" />
+    <text x="36" y="46" font-size="12" class="f-muted">根节点 MBR（整个数据集）</text>
+
+    <rect x="56" y="70" width="250" height="176" fill="none" class="s-accent" stroke-width="1.6" rx="3" />
+    <text x="66" y="90" font-size="12" class="f-accent">内部节点 A</text>
+    <rect x="78" y="104" width="96" height="64" fill="none" class="s-accent" stroke-opacity=".55" rx="2" />
+    <rect x="188" y="150" width="100" height="72" fill="none" class="s-accent" stroke-opacity=".55" rx="2" />
+
+    <rect x="352" y="70" width="238" height="176" fill="none" class="s-subtle" stroke-width="1.6" rx="3" />
+    <text x="362" y="90" font-size="12" class="f-subtle">内部节点 B</text>
+    <rect x="374" y="104" width="92" height="58" fill="none" class="s-subtle" stroke-opacity=".55" rx="2" />
+    <rect x="486" y="128" width="86" height="96" fill="none" class="s-subtle" stroke-opacity=".55" rx="2" />
+
+    <g class="f-text">
+      <circle cx="100" cy="120" r="4" /><circle cx="140" cy="148" r="4" /><circle cx="120" cy="96" r="4" />
+      <circle cx="208" cy="180" r="4" /><circle cx="250" cy="200" r="4" /><circle cx="270" cy="160" r="4" />
+      <circle cx="396" cy="126" r="4" /><circle cx="440" cy="148" r="4" />
+      <circle cx="500" cy="160" r="4" /><circle cx="540" cy="196" r="4" /><circle cx="516" cy="210" r="4" />
+    </g>
+
+    <text x="36" y="294" font-size="12" class="f-muted">查询时：根 → 子 MBR → 叶子，逐层排除</text>
+  </svg>
+</GisFigure>

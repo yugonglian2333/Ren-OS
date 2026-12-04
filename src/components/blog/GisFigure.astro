@@ -1,0 +1,56 @@
+---
+interface Props {
+  caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure class="gis-fig">
+  <slot />
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .gis-fig {
+    margin: 1.75rem 0;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-bg-surface);
+  }
+
+  .gis-fig :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--color-text);
+  }
+
+  .gis-fig :global(text) {
+    fill: currentColor;
+  }
+
+  .gis-fig figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  /* 描边类：只改 stroke，不碰 fill */
+  .gis-fig :global(.s-line) { stroke: var(--color-border-strong); }
+  .gis-fig :global(.s-muted) { stroke: var(--color-text-muted); }
+  .gis-fig :global(.s-subtle) { stroke: var(--color-text-subtle); }
+  .gis-fig :global(.s-accent) { stroke: var(--color-accent); }
+  .gis-fig :global(.s-warn) { stroke: var(--color-accent-hover); }
+
+  /* 填充类：只改 fill */
+  .gis-fig :global(.f-text) { fill: var(--color-text); }
+  .gis-fig :global(.f-muted) { fill: var(--color-text-muted); }
+  .gis-fig :global(.f-subtle) { fill: var(--color-text-subtle); }
+  .gis-fig :global(.f-accent) { fill: var(--color-accent); }
+  .gis-fig :global(.f-warn) { fill: var(--color-accent-hover); }
+  .gis-fig :global(.f-soft) { fill: var(--color-accent-soft); }
+  .gis-fig :global(.f-surface) { fill: var(--color-bg-surface); }
+</style>

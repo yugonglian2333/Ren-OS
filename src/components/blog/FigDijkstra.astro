@@ -1,0 +1,46 @@
+---
+import GisFigure from "./GisFigure.astro";
+---
+
+<GisFigure caption="Dijkstra 的关键结论：先到达某个点的路径不一定最短，必须按距离从小到大扩展。">
+  <svg viewBox="0 0 620 260" role="img" aria-label="Dijkstra 示例图：A 到 E 的最短路经过 C、B、D">
+    <g class="s-line" stroke-width="2">
+      <line x1="70" y1="130" x2="200" y2="60" />
+      <line x1="70" y1="130" x2="210" y2="180" />
+      <line x1="200" y1="60" x2="210" y2="180" />
+      <line x1="210" y1="180" x2="370" y2="110" />
+      <line x1="370" y1="110" x2="520" y2="170" />
+      <line x1="200" y1="60" x2="520" y2="170" stroke-dasharray="4 4" />
+    </g>
+    <g class="s-accent" stroke-width="3">
+      <line x1="70" y1="130" x2="210" y2="180" />
+      <line x1="210" y1="180" x2="200" y2="60" />
+      <line x1="200" y1="60" x2="370" y2="110" />
+      <line x1="370" y1="110" x2="520" y2="170" />
+    </g>
+    <g font-size="12" class="f-muted">
+      <text x="120" y="88">4</text>
+      <text x="126" y="172">2</text>
+      <text x="196" y="128">1</text>
+      <text x="284" y="158">8</text>
+      <text x="290" y="76">5</text>
+      <text x="446" y="128">2</text>
+      <text x="350" y="196">11</text>
+    </g>
+    <g class="f-surface s-accent" stroke-width="2">
+      <circle cx="70" cy="130" r="20" />
+      <circle cx="200" cy="60" r="20" />
+      <circle cx="210" cy="180" r="20" />
+      <circle cx="370" cy="110" r="20" />
+      <circle cx="520" cy="170" r="20" />
+    </g>
+    <g font-size="14" text-anchor="middle" font-weight="600" class="f-text">
+      <text x="70" y="135">A</text>
+      <text x="200" y="65">B</text>
+      <text x="210" y="185">C</text>
+      <text x="370" y="115">D</text>
+      <text x="520" y="175">E</text>
+    </g>
+    <text x="40" y="240" font-size="12" class="f-muted">最短路 A→C→B→D→E = 2+1+5+2 = 10；直接走 A→B→D→E 是 11</text>
+  </svg>
+</GisFigure>

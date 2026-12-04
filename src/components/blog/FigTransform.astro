@@ -1,0 +1,21 @@
+---
+import GisFigure from "./GisFigure.astro";
+---
+
+<GisFigure caption="拖拽改 center，滚轮改 scale。屏幕上的每个像素，都能反算回经纬度。">
+  <svg viewBox="0 0 620 260" role="img" aria-label="屏幕坐标与世界坐标的映射：视口中心对应地图中心，点 P 有屏幕坐标和地理坐标">
+    <rect x="40" y="30" width="540" height="200" fill="none" class="s-line" stroke-width="1.5" rx="4" />
+    <text x="52" y="50" font-size="12" class="f-muted">屏幕（像素）</text>
+    <line x1="310" y1="30" x2="310" y2="230" class="s-muted" stroke-dasharray="4 4" />
+    <line x1="40" y1="130" x2="580" y2="130" class="s-muted" stroke-dasharray="4 4" />
+    <text x="318" y="124" font-size="11" class="f-muted">viewport / 2 = center</text>
+
+    <circle cx="430" cy="88" r="6" class="f-accent" />
+    <text x="442" y="84" font-size="12" class="f-text">P (x, y)</text>
+    <line x1="430" y1="88" x2="310" y2="88" class="s-line" stroke-dasharray="3 3" />
+    <line x1="430" y1="88" x2="430" y2="130" class="s-line" stroke-dasharray="3 3" />
+    <text x="356" y="82" font-size="11" class="f-muted">Δx × scale</text>
+
+    <text x="52" y="216" font-size="12" class="f-muted">同一位置的经纬度：(lng, lat)</text>
+  </svg>
+</GisFigure>

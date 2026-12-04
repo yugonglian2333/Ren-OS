@@ -1,0 +1,20 @@
+---
+import GisFigure from "./GisFigure.astro";
+---
+
+<GisFigure caption="射线法的核心是判断“线段是否与射线相交”。三个细节决定结果：顶点上的点、边上的点、自相交多边形。带洞的面，洞的边界同样计数。">
+  <svg viewBox="0 0 560 260" role="img" aria-label="射线法示意：面内一点向右发水平射线，先后穿过洞的两条边和外边界，共三个交点">
+    <path d="M90,60 H430 V225 H90 Z M250,105 H350 V175 H250 Z" fill-rule="evenodd" class="f-soft s-accent" stroke-width="1.8" />
+    <text x="284" y="126" font-size="12" class="f-muted">洞</text>
+    <circle cx="165" cy="140" r="5" class="f-text" />
+    <line x1="165" y1="140" x2="545" y2="140" class="s-muted" stroke-dasharray="5 4" />
+    <circle cx="250" cy="140" r="4.5" class="f-warn" />
+    <circle cx="350" cy="140" r="4.5" class="f-warn" />
+    <circle cx="430" cy="140" r="4.5" class="f-warn" />
+    <text x="138" y="131" font-size="12" class="f-text">P</text>
+    <text x="256" y="132" font-size="12" class="f-warn">①</text>
+    <text x="356" y="132" font-size="12" class="f-warn">②</text>
+    <text x="436" y="132" font-size="12" class="f-warn">③</text>
+    <text x="80" y="250" font-size="12" class="f-muted">交点 3 个，奇数 → 点在面内（洞的边界也计数）</text>
+  </svg>
+</GisFigure>
