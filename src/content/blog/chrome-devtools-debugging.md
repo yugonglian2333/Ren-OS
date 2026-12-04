@@ -3,6 +3,7 @@ title: "用 Chrome DevTools 排查网页问题"
 description: "从 Network 里的一次点击开始，读请求、追断点、看事件流，再用 Performance 和 Application 分清页面卡顿、登录与缓存问题。"
 pubDate: 2026-11-18
 category: "Web 开发"
+tags: ["调试"]
 draft: false
 ---
 

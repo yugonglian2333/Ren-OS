@@ -3,6 +3,7 @@ title: "工具查到了，Agent 为什么说没找到？用 Langfuse 追一次�
 description: "用一条能重跑的调用记录，找出资料在哪一步丢了。从接入 Langfuse 到读懂 trace，再验证一次修复。"
 pubDate: 2026-11-19
 category: "Agent 工程"
+tags: ["可观测性"]
 draft: false
 ---
 

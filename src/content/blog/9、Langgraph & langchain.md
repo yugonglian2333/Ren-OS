@@ -3,6 +3,7 @@ title: "LangGraph 与 LangChain"
 description: "LangChain 和 LangGraph 分别是什么？它们在 LLM 应用、Agent 编排和状态管理中如何分工？"
 pubDate: 2026-07-07
 category: "Agent 工程"
+tags: ["Agent 架构"]
 draft: false
 pinned: false
 priority: 0

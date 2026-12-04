@@ -9,6 +9,7 @@ description: "自称是 Claude Design 的开源替代品，提供本地优先桌
 pubDate: 2026-07-08
 
 category: "杂记"
+tags: ["设计"]
 
 # 草稿：true 不发布；false 发布
 draft: true

@@ -3,6 +3,7 @@ title: "Agent 的结构化结果如何变成图表与地图"
 description: "用一份虚构的阅读点报名数据，讲清数据契约、图表映射、地图点位、结果版本、保存与导出如何共用同一份结构化结果。"
 pubDate: 2026-11-25
 category: "Agent 工程"
+tags: ["GIS", "工具与协议"]
 draft: false
 ---
 

@@ -3,6 +3,7 @@ title: "API、SDK、Skill、MCP 与插件"
 description: "API、SDK、Skill、MCP 和插件分别处在 Agent 系统的哪一层？它们如何配合，把模型能力变成可开发、可连接、可复用的产品能力？"
 pubDate: 2026-07-07
 category: "Agent 工程"
+tags: ["工具与协议"]
 draft: false
 pinned: false
 priority: 0

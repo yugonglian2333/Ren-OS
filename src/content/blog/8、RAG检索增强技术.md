@@ -3,6 +3,7 @@ title: "RAG 检索增强技术"
 description: "从原始 RAG、Chunk、Embedding 和混合检索，到 pgvector、Supabase 与 Agentic RAG 的完整实践笔记。"
 pubDate: 2026-07-07
 category: "Agent 工程"
+tags: ["RAG", "上下文与记忆"]
 draft: false
 pinned: false
 priority: 0

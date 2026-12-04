@@ -3,6 +3,7 @@ title: "Router 路由"
 description: "什么是 Agent Router？它如何选择模型、工具、Skill、Workflow 或人工处理路径？"
 pubDate: 2026-07-07
 category: "Agent 工程"
+tags: ["Agent 架构"]
 draft: false
 pinned: false
 priority: 0

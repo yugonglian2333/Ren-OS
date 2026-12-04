@@ -42,6 +42,7 @@ title: "文章标题"
 description: "一句话摘要"
 pubDate: 2026-07-05
 category: "Agent 工程"   # 四选一：Agent 工程 / Web 开发 / GIS 开发 / 杂记
+tags: ["Agent 架构", "工具与协议"]   # 可选，标签页自动生成
 draft: false          # true 则不发布
 ---
 ```
@@ -54,6 +55,8 @@ draft: false          # true 则不发布
 - **Web 开发**：网络协议、SSE、部署、调试与前端语言
 - **GIS 开发**：坐标系、空间索引、瓦片、PostGIS 与路径算法
 - **杂记**：产品方法、工具与写作
+
+**标签规则**：标签表示跨分类的主题，每篇 1~3 个；优先复用现有标签，确有必要再新增。新标签会自动生成 `/blog/tag/<标签>` 页面。
 
 > 文章正文样式由 `src/pages/blog/[slug].astro` 里的 `.prose-renos` 全局样式控制，会随深浅模式联动。要调排版改这里。
 

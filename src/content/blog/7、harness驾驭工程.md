@@ -3,6 +3,7 @@ title: "Harness 驾驭工程"
 description: "什么是 Harness？它如何把 LLM 的自由生成约束成可执行、可验证、可审计的 Agent 行为？"
 pubDate: 2026-07-07
 category: "Agent 工程"
+tags: ["Agent 架构"]
 draft: false
 pinned: false
 priority: 0

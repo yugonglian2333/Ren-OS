@@ -3,6 +3,7 @@ title: "State 状态"
 description: "什么是 State？它如何记录 Agent 当前任务进展、工具结果、错误、审批和下一步动作？"
 pubDate: 2026-07-07
 category: "Agent 工程"
+tags: ["运行时与可靠性"]
 draft: false
 pinned: false
 priority: 0

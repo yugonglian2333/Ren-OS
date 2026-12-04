@@ -3,6 +3,7 @@ title: "如何为业务 Agent 设计工具与 Skill"
 description: "同一份报名表，按单数是上午第一，按人数却是下午第一。用这五张报名单，讲清 Agent 的工具该收什么参数、返回什么，以及哪些判断适合写进 Skill。"
 pubDate: 2026-11-21
 category: "Agent 工程"
+tags: ["工具与协议"]
 draft: false
 ---
 

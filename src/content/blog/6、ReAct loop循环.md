@@ -3,6 +3,7 @@ title: "ReAct Loop 循环"
 description: "什么是 ReAct Loop？它如何让模型在推理、行动和观察之间循环完成多步任务？"
 pubDate: 2026-07-07
 category: "Agent 工程"
+tags: ["Agent 架构"]
 draft: false
 pinned: false
 priority: 0

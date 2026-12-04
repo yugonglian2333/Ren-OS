@@ -11,6 +11,7 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     pinned: z.boolean().default(false),
     priority: z.number().default(0),
+    tags: z.array(z.string()).default([]),
   }),
 });
 

@@ -3,6 +3,7 @@ title: "Checkpointing 检查点"
 description: "什么是 Checkpointing？它如何保存 Agent 中间状态，并支持失败恢复、人工审批和长任务续跑？"
 pubDate: 2026-07-07
 category: "Agent 工程"
+tags: ["运行时与可靠性"]
 draft: false
 pinned: false
 priority: 0

@@ -17,7 +17,7 @@ interface Props {
 
 const { post } = Astro.props as Props;
 const { Content, headings } = await post.render();
-const { title, description, pubDate, category } = post.data;
+const { title, description, pubDate, category, tags } = post.data;
 const { readingTime } = post.data as CollectionEntry<"blog">["data"] & { readingTime?: string };
 const tocHeadings = headings.filter((heading) => heading.depth > 1 && heading.depth <= 3);
 const fallbackHeadings = headings.filter((heading) => heading.depth <= 3);
@@ -69,6 +69,16 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
           )}
         </div>
         <h1 class="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{title}</h1>
+
+        {tags.length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li>
+                <a class="tag-chip" href={`/blog/tag/${encodeURIComponent(tag)}`}>#{tag}</a>
+              </li>
+            ))}
+          </ul>
+        )}
       </header>
 
       {/* 移动端目录：桌面端会使用右侧 sticky 目录。 */}
@@ -427,6 +437,23 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
 
   .article-main {
     min-width: 0;
+  }
+
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    color: var(--color-text-muted);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tag-chip:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
   }
 
   .article-layout-spacer,
