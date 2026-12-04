@@ -22,12 +22,14 @@ export default defineConfig({
   },
   integrations: [
     expressiveCode({
-    themes: ["vitesse-light"],
-    styleOverrides: {
-      borderRadius: "8px",
-      frames: { showCopyToClipboardButton: true },
-    },
-  }),
+      themes: ["vitesse-light", "vitesse-dark"],
+      useDarkModeMediaQuery: false,
+      themeCssSelector: (theme) => (theme.type === "dark" ? ".dark" : ":root"),
+      styleOverrides: {
+        borderRadius: "8px",
+        frames: { showCopyToClipboardButton: true },
+      },
+    }),
   mdx(),
   sitemap(),
   compress({

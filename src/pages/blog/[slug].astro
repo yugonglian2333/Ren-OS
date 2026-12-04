@@ -828,7 +828,7 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
     --font-monospace: 'Roboto Mono', ui-monospace, monospace;
 
     font-family: var(--font-sans-serif);
-    color: #34495e;
+    color: var(--color-text);
     -webkit-font-smoothing: antialiased;
     line-height: 1.6rem;
     letter-spacing: 0;
@@ -883,7 +883,7 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
 
   .prose-renos h2 a,
   .prose-renos h3 a {
-    color: #34495e;
+    color: var(--color-text);
   }
 
   .prose-renos h1 {
@@ -897,7 +897,7 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
     line-height: 1.225;
     margin: 35px 0 15px;
     padding-bottom: 0.5em;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .prose-renos h3 {
@@ -966,22 +966,23 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
   .prose-renos table {
     padding: 0;
     word-break: initial;
+    border-collapse: collapse;
   }
 
   .prose-renos table tr {
-    border-top: 1px solid #dfe2e5;
+    border-top: 1px solid var(--color-border);
     margin: 0;
     padding: 0;
   }
 
   .prose-renos table tr:nth-child(2n),
   .prose-renos thead {
-    background-color: #fafafa;
+    background-color: color-mix(in oklab, var(--color-text) 3%, transparent);
   }
 
   .prose-renos table tr th {
     font-weight: bold;
-    border: 1px solid #dfe2e5;
+    border: 1px solid var(--color-border);
     border-bottom: 0;
     text-align: left;
     margin: 0;
@@ -989,7 +990,7 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
   }
 
   .prose-renos table tr td {
-    border: 1px solid #dfe2e5;
+    border: 1px solid var(--color-border);
     text-align: left;
     margin: 0;
     padding: 6px 13px;
@@ -1004,7 +1005,16 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
   }
 
   .prose-renos table thead th {
-    background-color: #f2f2f2;
+    background-color: color-mix(in oklab, var(--color-text) 6%, transparent);
+  }
+
+  @media (max-width: 640px) {
+    .prose-renos table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
   }
 
   .prose-renos pre {
@@ -1029,8 +1039,8 @@ const dateStr = pubDate.toLocaleDateString("zh-CN", {
     border-radius: 2px;
     font-family: var(--font-monospace);
     font-size: 0.92rem;
-    color: #e96900;
-    background-color: #f8f8f8;
+    color: var(--color-accent);
+    background-color: color-mix(in oklab, var(--color-text) 6%, transparent);
   }
 
   .prose-renos pre code {
