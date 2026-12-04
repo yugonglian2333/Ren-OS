@@ -3,7 +3,6 @@ title: "Agent 如何查询业务数据库"
 description: "用五笔虚构的收退款记录，看 Agent 如何选对表、只查有权看的数据，并把一笔 24.99 元的净收款和分页明细对上。"
 pubDate: 2026-11-22
 category: "Agent 工程"
-tags: ["RAG", "工具与协议"]
 draft: false
 ---
 

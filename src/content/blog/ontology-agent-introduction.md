@@ -3,7 +3,6 @@ title: "本体论入门及其在 Agent 项目中的应用"
 description: "从概念、关系和规则理解 Ontology，认识 RDF、OWL、SHACL 与 SPARQL，介绍如何为 Agent 建立业务语义、连接数据和执行查询。"
 pubDate: 2026-11-16
 category: "Agent 工程"
-tags: ["上下文与记忆", "工具与协议"]
 draft: false
 ---
 

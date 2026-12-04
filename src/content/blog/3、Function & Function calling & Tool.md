@@ -3,7 +3,6 @@ title: "Function、Function Calling 与 Tool"
 description: "Function、Function Calling 和 Tool 分别是什么？模型是如何通过工具调用真正执行动作的？"
 pubDate: 2026-07-06
 category: "Agent 工程"
-tags: ["工具与协议"]
 draft: false
 pinned: false
 priority: 0

@@ -3,7 +3,6 @@ title: "LLM&Prompt&Token"
 description: "分别理解 LLM、Prompt 和 Token：它们各自是什么、重要信息有哪些，以及三者在 AI 应用和 Agent 开发里的联系与区别。"
 pubDate: 2026-07-06
 category: "Agent 工程"
-tags: ["Agent 架构", "上下文与记忆"]
 draft: false
 pinned: false
 priority: 0

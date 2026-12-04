@@ -10,12 +10,6 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort((a, 
 });
 
 const byCategory = (cat: string) => posts.filter((p) => p.data.category === cat);
-
-const tagCounts = new Map<string, number>();
-for (const post of posts) {
-  for (const tag of post.data.tags) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-}
-const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN"));
 ---
 
 <BaseLayout title="文章 — RenOS" description="一些代码之外的思考，一些思考之外的代码。">
@@ -37,17 +31,6 @@ const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loca
         );
       })}
     </div>
-
-    {topTags.length > 0 && (
-      <div class="mt-4 flex flex-wrap items-center gap-2" data-fade>
-        <span class="font-mono text-[10px] tracking-wider" style="color: var(--color-text-subtle);">标签</span>
-        {topTags.map(([tag, count]) => (
-          <a class="tag-chip" href={`/blog/tag/${encodeURIComponent(tag)}`}>
-            #{tag} <span style="opacity: .55">{count}</span>
-          </a>
-        ))}
-      </div>
-    )}
 
     <p id="empty-category" class="mt-10 hidden text-sm" style="color: var(--color-text-muted);" data-fade>
       这个分类还没有文章。
@@ -161,24 +144,5 @@ function applyCategoryFilter() {
   }
   .category-tab-active:hover {
     opacity: 0.9;
-  }
-
-  .tag-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    padding: 2px 10px;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 11px;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .tag-chip:hover {
-    color: var(--color-accent);
-    border-color: var(--color-accent);
   }
 </style>

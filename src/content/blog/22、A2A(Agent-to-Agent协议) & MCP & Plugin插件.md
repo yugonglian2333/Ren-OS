@@ -3,7 +3,6 @@ title: "A2A、MCP 与 Plugin 插件"
 description: "A2A、MCP 和 Plugin 分别连接什么？它们如何支持 Agent 协作、工具接入和能力分发？"
 pubDate: 2026-07-07
 category: "Agent 工程"
-tags: ["工具与协议"]
 draft: false
 pinned: false
 priority: 0

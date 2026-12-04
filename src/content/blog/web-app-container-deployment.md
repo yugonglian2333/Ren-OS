@@ -3,7 +3,6 @@ title: "从本地开发到容器部署的 Web 应用交付"
 description: "用一个留言服务演练 Docker 构建、配置注入、数据卷和健康检查，验证换掉容器后旧留言还能读出来。"
 pubDate: 2026-11-27
 category: "Web 开发"
-tags: ["部署"]
 draft: false
 ---
 

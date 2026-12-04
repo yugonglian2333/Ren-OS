@@ -3,7 +3,6 @@ title: "Agent 开发笔记合集"
 description: "什么是 Agent？LLM / Agent / Skill / Tool 的区别与关系，从厨房比喻到 OpenClaw 实践的入门梳理。"
 pubDate: 2026-07-05
 category: "Agent 工程"
-tags: ["Agent 架构"]
 draft: false
 pinned: true
 

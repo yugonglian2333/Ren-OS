@@ -3,7 +3,6 @@ title: "Agent 分类"
 description: "Agent 可以按哪些维度分类？不同类型 Agent 在自主性、工具能力、风险和工程复杂度上有什么区别？"
 pubDate: 2026-07-07
 category: "Agent 工程"
-tags: ["Agent 架构"]
 draft: false
 pinned: false
 priority: 0
