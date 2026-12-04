@@ -7,7 +7,8 @@ const waylogPoints = d.waylogPoints;
 const waylogLinks = d.waylogLinks;
 const saymoreTags = d.saymoreTags;
 const saymorePoints = d.saymorePoints;
-const saymoreLinks = d.saymoreLinks;
+type ProjectLink = { label: string; href?: string; status?: string };
+const saymoreLinks = d.saymoreLinks as ProjectLink[];
 ---
 
 <BaseLayout title="项目 — RenOS" description="一路记 WayLog 与 Saymore：我正在打造的旅行助手和桌面语音输入工具。">

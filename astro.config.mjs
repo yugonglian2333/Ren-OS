@@ -27,7 +27,6 @@ export default defineConfig({
       themeCssSelector: (theme) => (theme.type === "dark" ? ".dark" : ":root"),
       styleOverrides: {
         borderRadius: "8px",
-        frames: { showCopyToClipboardButton: true },
       },
     }),
   mdx(),
@@ -35,7 +34,7 @@ export default defineConfig({
   compress({
     HTML: true,
     CSS: true,
-    JS: true,
+    JavaScript: true,
     SVG: true,
   }),
   critters(),
@@ -52,7 +51,8 @@ export default defineConfig({
     ],
   },
   vite: {
-    plugins: [tailwindcss()],
+    // @tailwindcss/vite 携带的 Vite 类型版本与 Astro 内置的 Vite 不同，运行时兼容
+    plugins: [/** @type {any} */ (tailwindcss())],
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
