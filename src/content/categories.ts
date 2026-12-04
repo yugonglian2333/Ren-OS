@@ -1,6 +1,6 @@
 export const BLOG_CATEGORIES = [
-  "项目介绍",
-  "学习笔记",
-  "面经",
-  "工具",
+  "Agent 工程",
+  "Web 开发",
+  "GIS 开发",
+  "杂记",
 ] as const;

@@ -2,7 +2,7 @@
 title: "Session、Storage 与 Memory 辨析"
 description: "Session、Storage 和 Memory 分别是什么？它们在 Agent 系统里如何分工，为什么不能混为一谈？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

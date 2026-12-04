@@ -8,7 +8,7 @@ description: "自称是 Claude Design 的开源替代品，提供本地优先桌
 # 发布日期：格式为 YYYY-MM-DD；首页“最新文章”按这个日期排序
 pubDate: 2026-07-08
 
-category: "工具"
+category: "杂记"
 
 # 草稿：true 不发布；false 发布
 draft: true

@@ -2,7 +2,7 @@
 title: "State 状态"
 description: "什么是 State？它如何记录 Agent 当前任务进展、工具结果、错误、审批和下一步动作？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

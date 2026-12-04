@@ -9,8 +9,8 @@ description: "这里写文章摘要，会显示在博客列表和 SEO 信息里�
 pubDate: 2026-07-07
 
 # 分类：只能使用下面四种之一
-# "项目介绍" | "学习笔记" | "面经" | "工具"
-category: "学习笔记"
+# "Agent 工程" | "Web 开发" | "GIS 开发" | "杂记"
+category: "杂记"
 
 # 草稿：true 不发布；false 发布
 draft: true

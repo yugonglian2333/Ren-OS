@@ -2,7 +2,7 @@
 title: "Structured Output 与 Schema"
 description: "什么是结构化输出和 Schema？它们如何让模型结果可解析、可校验、可执行？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

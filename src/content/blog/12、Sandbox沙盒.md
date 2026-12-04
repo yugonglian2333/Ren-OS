@@ -2,7 +2,7 @@
 title: "Sandbox 沙盒"
 description: "什么是 Sandbox？它如何限制 Agent 执行权限、隔离副作用并保护真实系统？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

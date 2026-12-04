@@ -39,7 +39,7 @@ const byCategory = (cat: string) => posts.filter((p) => p.data.category === cat)
     {posts.length === 0 ? (
       <div data-fade>
         <p class="mt-10 text-[15px]" style="color: var(--color-text-muted);">
-          第一篇还在路上。骨架已搭好（项目介绍 / 学习笔记 / 面经 / 工具），随手往
+          第一篇还在路上。随手往
           <code class="font-mono text-xs" style="color: var(--color-accent);">src/content/blog/</code>
           丢一个 mdx 就能上线。
         </p>
@@ -50,7 +50,7 @@ const byCategory = (cat: string) => posts.filter((p) => p.data.category === cat)
         if (list.length === 0) return null;
         return (
           <div class="mb-10 category-section" data-category={cat} data-fade>
-            <h2 class="mb-2 mt-6 font-mono text-xs uppercase tracking-wider" style="color: var(--color-text-subtle);">
+            <h2 class="mb-2 mt-6 font-mono text-xs tracking-wider" style="color: var(--color-text-subtle);">
               {cat}
             </h2>
             <div>
@@ -67,7 +67,7 @@ const byCategory = (cat: string) => posts.filter((p) => p.data.category === cat)
                           置顶
                         </span>
                       )}
-                      <span class="shrink-0 text-[10px] font-mono uppercase tracking-wider" style="color: var(--color-accent);">
+                      <span class="shrink-0 text-[10px] font-mono tracking-wider" style="color: var(--color-accent);">
                         {post.data.category}
                       </span>
                       <span class="text-[15px] font-medium group-hover:text-[color:var(--color-accent)] transition-colors">

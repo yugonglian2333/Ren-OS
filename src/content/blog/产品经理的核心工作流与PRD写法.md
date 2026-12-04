@@ -2,7 +2,7 @@
 title: "产品经理的核心工作流与 PRD 写法"
 description: "产品经理的核心工作不是写 PRD，而是发现值得解决的问题、定义清楚目标、推动方案交付，并用数据验证结果。"
 pubDate: 2026-07-09
-category: "学习笔记"
+category: "杂记"
 draft: false
 pinned: false
 priority: 0

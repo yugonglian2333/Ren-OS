@@ -2,7 +2,7 @@
 title: "从vibe coding产品反向学习 TypeScript：Agent 方向代码阅读路线"
 description: "基于 WayLog 项目的真实代码，梳理 TypeScript 类型、函数、对象、异步编程、React Hooks 与 AgentProposal 安全链路。"
 pubDate: 2026-07-06
-category: "学习笔记"
+category: "Web 开发"
 draft: false
 
 ---

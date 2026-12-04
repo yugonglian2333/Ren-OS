@@ -2,7 +2,7 @@
 title: "Workflow"
 description: "什么是 Workflow？它如何用确定性步骤组织 Agent 任务，并和 Agent Loop、LangGraph 配合？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

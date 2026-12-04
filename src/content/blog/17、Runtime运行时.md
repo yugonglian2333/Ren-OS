@@ -2,7 +2,7 @@
 title: "Runtime 运行时"
 description: "什么是 Agent Runtime？它如何承载模型调用、工具调用、状态、权限、中断恢复和观测？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

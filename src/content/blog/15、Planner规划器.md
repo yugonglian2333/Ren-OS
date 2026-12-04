@@ -2,7 +2,7 @@
 title: "Planner 规划器"
 description: "什么是 Planner？它如何把用户目标拆成步骤、工具需求、风险点和完成标准？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

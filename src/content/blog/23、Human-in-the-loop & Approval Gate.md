@@ -2,7 +2,7 @@
 title: "Human-in-the-loop 与 Approval Gate"
 description: "什么是 Human-in-the-loop 和 Approval Gate？它们如何控制 Agent 的高风险动作？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

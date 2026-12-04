@@ -2,7 +2,7 @@
 title: "网络协议入门：从 HTTP 请求到 WebSocket 和 WebRTC"
 description: "用一间虚构的线上自习室，讲清 TCP、UDP、TLS、HTTP 和 JSON-RPC 各管什么，以及为什么 WebRTC 信令通了，通话还可能连不上。"
 pubDate: 2026-11-29
-category: "学习笔记"
+category: "Web 开发"
 draft: false
 ---
 

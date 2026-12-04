@@ -2,7 +2,7 @@
 title: "Agent 的回答为什么一口气冒出来？追一条 SSE 事件流"
 description: "同样是等了一秒才看见整句，Chrome 里却能看到三种不同的时序。动手测一次字节到达、事件派发和页面更新，再让连接断在工具返回结果的那一行。"
 pubDate: 2026-11-20
-category: "学习笔记"
+category: "Web 开发"
 draft: false
 ---
 

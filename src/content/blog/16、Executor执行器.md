@@ -2,7 +2,7 @@
 title: "Executor 执行器"
 description: "什么是 Executor？它如何把计划转化成具体工具调用、系统动作和可验证结果？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

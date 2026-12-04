@@ -2,7 +2,7 @@
 title: "Interrupt 与 Resume"
 description: "什么是 Interrupt 与 Resume？Agent 任务如何安全暂停、等待、恢复并避免重复副作用？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

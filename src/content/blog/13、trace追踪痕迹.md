@@ -2,7 +2,7 @@
 title: "Trace 追踪痕迹"
 description: "什么是 Trace？它如何记录 Agent 的模型调用、工具调用、状态变化和最终结果？"
 pubDate: 2026-07-07
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0

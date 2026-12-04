@@ -2,7 +2,7 @@
 title: "大规模地图数据的查询、聚合与渲染"
 description: "地图拖动时为什么要换一批数据？用一个可手算的方格例子，讲清视窗查询、聚合选级、坐标、缓存和旧请求取消。"
 pubDate: 2026-11-23
-category: "学习笔记"
+category: "GIS 开发"
 draft: false
 ---
 

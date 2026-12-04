@@ -2,7 +2,7 @@
 title: "开发者签名那点事"
 description: "梳理软件打包上架时的私钥、证书、签名、公证、P12 文件与 stapling。"
 pubDate: 2026-09-02
-category: "学习笔记"
+category: "Web 开发"
 draft: true
 pinned: false
 priority: 0

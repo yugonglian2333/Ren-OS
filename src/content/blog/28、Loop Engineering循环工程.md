@@ -2,7 +2,7 @@
 title: "Loop Engineering 循环工程"
 description: "什么是 Loop Engineering？它和 Prompt Engineering、ReAct Loop、Workflow 有什么区别？"
 pubDate: 2026-07-08
-category: "学习笔记"
+category: "Agent 工程"
 draft: false
 pinned: false
 priority: 0
